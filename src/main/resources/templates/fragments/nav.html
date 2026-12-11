@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="nav">
+    <a th:href="@{/}">Главная</a>
+    <a th:href="@{/catalog}">Каталог</a>
+    <a th:href="@{/books}">Книги</a>
+    <a th:href="@{/authors}">Авторы</a>
+    <a th:href="@{/genres}">Жанры</a>
+    <a th:href="@{/publishers}">Издательства</a>
+    <a th:href="@{/copies}">Копии</a>
+
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}">Пользователи</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Админ-панель</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/fines}">Штрафы</a>
+
+    <a sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')" th:href="@{/loans}">Выдачи</a>
+    <a sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')" th:href="@{/reservations}">Брони</a>
+
+    <span sec:authorize="isAuthenticated()"
+          style="margin-left: 20px; padding: 5px 12px; background: rgba(255,255,255,0.95);
+                 border-radius: 15px; font-size: 0.85em; color: #433b88; font-weight: bold;">
+        <a th:href="@{/profile}" sec:authentication="name"
+           style="color: #433b88; text-decoration: none;"></a>
+    </span>
+
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn-delete" style="margin-left: 5px;">Выйти</button>
+    </form>
+
+    <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Войти</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${genre.name} + ' — Библиотека Ригель'">Жанр — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${genre.name}"></h2>
+
+            <div class="book-view">
+                <div class="book-view-info">
+                    <div class="book-view-row">
+                        <span class="book-view-label">ID:</span>
+                        <span th:text="${genre.id}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Название:</span>
+                        <span th:text="${genre.name}"></span>
+                    </div>
+
+                    <p style="margin-top:20px;">
+                        <a th:href="@{/genres}" class="btn-cancel">Назад к списку</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

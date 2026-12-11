@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Штраф — форма</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${fine.id == null ? 'Новый штраф' : 'Редактирование штрафа'}"></h2>
+
+            <form th:action="@{/fines/save}" th:object="${fine}" method="post" class="entity-form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Выдача</label>
+                    <select th:field="*{loan}">
+                        <option value="" disabled selected>Выберите выдачу</option>
+                        <option th:each="l : ${loans}" th:value="${l.id}"
+                                th:text="'Выдача #' + ${l.id}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('loan')}" th:errors="*{loan}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" step="0.01" th:field="*{amount}" placeholder="Например, 100.00">
+                    <span class="field-error" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Причина</label>
+                    <input type="text" th:field="*{reason}" placeholder="Например, просрочка">
+                    <span class="field-error" th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата начисления</label>
+                    <input type="date" th:field="*{accrualDate}">
+                    <span class="field-error" th:if="${#fields.hasErrors('accrualDate')}" th:errors="*{accrualDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Оплачен</label>
+                    <select th:field="*{paid}">
+                        <option th:value="true">Да</option>
+                        <option th:value="false">Нет</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('paid')}" th:errors="*{paid}"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Сохранить</button>
+                    <a th:href="@{/fines}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

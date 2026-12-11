@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выдача — форма</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${loan.id == null ? 'Новая выдача' : 'Редактирование выдачи'}"></h2>
+
+            <form th:action="@{/loans/save}" th:object="${loan}" method="post" class="entity-form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Пользователь</label>
+                    <select th:field="*{user}">
+                        <option value="" disabled selected>Выберите пользователя</option>
+                        <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.username}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('user')}" th:errors="*{user}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Копия книги</label>
+                    <select th:field="*{copy}">
+                        <option value="" disabled selected>Выберите копию</option>
+                        <option th:each="c : ${copies}" th:value="${c.id}"
+                                th:text="'Копия #' + ${c.id}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('copy')}" th:errors="*{copy}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата выдачи</label>
+                    <input type="date" th:field="*{loanDate}">
+                    <span class="field-error" th:if="${#fields.hasErrors('loanDate')}" th:errors="*{loanDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Срок возврата</label>
+                    <input type="date" th:field="*{dueDate}">
+                    <span class="field-error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата возврата</label>
+                    <input type="date" th:field="*{returnDate}">
+                </div>
+
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select th:field="*{status}">
+                        <option value="Активен">Активен</option>
+                        <option value="Завершён">Завершён</option>
+                        <option value="Просрочено">Просрочено</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Сохранить</button>
+                    <a th:href="@{/loans}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

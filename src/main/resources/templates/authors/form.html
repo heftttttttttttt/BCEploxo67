@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автор — форма</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${author.id == null ? 'Добавить автора' : 'Редактирование автора'}"></h2>
+
+            <form th:action="@{/authors/save}" th:object="${author}" method="post" class="entity-form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" th:field="*{firstName}" placeholder="Например, Лев">
+                    <span class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Отчество</label>
+                    <input type="text" th:field="*{middleName}" placeholder="Например, Николаевич">
+                    <span class="field-error" th:if="${#fields.hasErrors('middleName')}" th:errors="*{middleName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" th:field="*{lastName}" placeholder="Например, Толстой">
+                    <span class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата рождения</label>
+                    <input type="date" th:field="*{birthDate}">
+                    <span class="field-error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата смерти</label>
+                    <input type="date" th:field="*{dieDate}">
+                    <span class="field-error" th:if="${#fields.hasErrors('dieDate')}" th:errors="*{dieDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Ссылка на фото</label>
+                    <input type="text" th:field="*{imageUrl}" placeholder="/images/authors/имя_файла.jpg">
+                    <small style="color:#666;">Например: /images/authors/dostoevsky.jpg</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Биография</label>
+                    <textarea th:field="*{biography}" rows="4" placeholder="Краткая биография автора"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Сохранить</button>
+                    <a th:href="@{/authors}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

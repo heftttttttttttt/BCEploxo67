@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="catalog-hub">
+            <h2>Каталог библиотеки</h2>
+            <p>Выберите раздел:</p>
+
+            <div class="catalog-grid">
+                <a th:href="@{/books}" class="catalog-card">
+                    <h3>Книги</h3>
+                    <p>Полный список книг библиотеки</p>
+                </a>
+                <a th:href="@{/authors}" class="catalog-card">
+                    <h3>Авторы</h3>
+                    <p>Писатели и их биографии</p>
+                </a>
+                <a th:href="@{/genres}" class="catalog-card">
+                    <h3>Жанры</h3>
+                    <p>Литературные жанры</p>
+                </a>
+                <a th:href="@{/publishers}" class="catalog-card">
+                    <h3>Издательства</h3>
+                    <p>Издающие организации</p>
+                </a>
+                <a th:href="@{/copies}" class="catalog-card">
+                    <h3>Копии книг</h3>
+                    <p>Физические экземпляры</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книга — форма</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${book.id == null ? 'Добавить книгу' : 'Редактирование книги'}"></h2>
+
+            <form th:action="@{/books/save}" th:object="${book}" method="post" class="entity-form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" th:field="*{title}" placeholder="Введите название книги">
+                    <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Автор</label>
+                    <select th:field="*{author}">
+                        <option value="" disabled selected>Выберите автора</option>
+                        <option th:each="a : ${authors}" th:value="${a.id}"
+                                th:text="${a.lastName + ' ' + a.firstName}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Жанр</label>
+                    <select th:field="*{genre}">
+                        <option value="" disabled selected>Выберите жанр</option>
+                        <option th:each="g : ${genres}" th:value="${g.id}" th:text="${g.name}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Издательство</label>
+                    <select th:field="*{publisher}">
+                        <option value="" disabled selected>Выберите издательство</option>
+                        <option th:each="p : ${publishers}" th:value="${p.id}" th:text="${p.name}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('publisher')}" th:errors="*{publisher}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Количество страниц</label>
+                    <input type="number" th:field="*{pageCount}" placeholder="Например, 320">
+                    <span class="field-error" th:if="${#fields.hasErrors('pageCount')}" th:errors="*{pageCount}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Год публикации</label>
+                    <input type="number" th:field="*{publicationYear}" placeholder="Например, 2020">
+                    <span class="field-error" th:if="${#fields.hasErrors('publicationYear')}" th:errors="*{publicationYear}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Ссылка на обложку</label>
+                    <input type="text" th:field="*{imageUrl}" placeholder="/images/books/имя_файла.jpg">
+                    <small style="color:#666;">Например: /images/books/voinaimir.jpg</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea th:field="*{description}" rows="4" placeholder="Краткое описание книги"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Сохранить</button>
+                    <a th:href="@{/books}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

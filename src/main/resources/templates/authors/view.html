@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${author.lastName} + ' — Библиотека Ригель'">Автор — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${author.lastName + ' ' + author.firstName}"></h2>
+
+            <div class="book-view">
+                <div class="book-view-cover">
+                    <img th:if="${author.imageUrl != null and !author.imageUrl.isEmpty()}"
+                         th:src="${author.imageUrl}"
+                         alt="Фото автора"
+                         style="display:block; width:300px; height:400px; object-fit:cover;">
+                    <div th:if="${author.imageUrl == null or author.imageUrl.isEmpty()}"
+                         style="display:flex; width:300px; height:400px; align-items:center; justify-content:center; background:#f0e6d2; color:#433b88; font-weight:bold; font-size:1.1em;">
+                        Нет фото
+                    </div>
+                </div>
+
+                <div class="book-view-info">
+                    <div class="book-view-row">
+                        <span class="book-view-label">Имя:</span>
+                        <span th:text="${author.firstName}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Отчество:</span>
+                        <span th:text="${author.middleName}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Фамилия:</span>
+                        <span th:text="${author.lastName}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Дата рождения:</span>
+                        <span th:text="${author.birthDate}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Дата смерти:</span>
+                        <span th:text="${author.dieDate}"></span>
+                    </div>
+
+                    <div class="book-view-description" th:if="${author.biography != null and !author.biography.isEmpty()}">
+                        <h3>Биография</h3>
+                        <p th:text="${author.biography}"></p>
+                    </div>
+
+                    <p style="margin-top:20px;">
+                        <a th:href="@{/authors}" class="btn-cancel">Назад к списку</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

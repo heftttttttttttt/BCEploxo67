@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h3>Библиотека Ригель</h3>
+    </header>
+
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="welcome">
+            <div class="welcovess">
+                <h4>Добро пожаловать в библиотеку "Ригель"!</h4>
+                <p>Рады видеть вас на нашем сайте, а так же рады предоставить доступ к самым уникальным и интересным книгам.</p>
+                <p>Удачного прочтения!</p>
+            </div>
+        </section>
+
+        <section id="novinki">
+            <h2>Новинки</h2>
+            <div class="catalog-grid">
+                <a th:href="@{/books/{id}(id=${book.id})}" class="book-card"
+                   th:each="book : ${novinki}" style="text-decoration:none;">
+                    <div class="book-cover">
+                        <img th:if="${book.imageUrl != null and !book.imageUrl.isEmpty()}"
+                             th:src="${book.imageUrl}"
+                             alt="Обложка"
+                             style="display:block; width:100%; height:100%; object-fit:cover;">
+                        <div th:if="${book.imageUrl == null or book.imageUrl.isEmpty()}"
+                             style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; background:#f0e6d2; color:#433b88; font-weight:bold;">
+                            Нет обложки
+                        </div>
+                    </div>
+                    <h3 th:text="${book.title}">Название</h3>
+                    <p th:text="${book.author != null ? book.author.lastName : 'Неизвестен'}">Автор</p>
+                    <span class="book-status status-available">Доступна</span>
+                </a>
+                <div class="book-card" th:if="${novinki == null or #lists.isEmpty(novinki)}">
+                    <p>Пока нет новинок</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="poisk">
+            <h2>Поиск книг</h2>
+            <form class="search-box" th:action="@{/search}" method="get">
+                <input type="text" name="query" placeholder="Введите название книги, автора или жанр...">
+                <button type="submit">Найти</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

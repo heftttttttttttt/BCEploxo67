@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${book.title} + ' — Библиотека Ригель'">Книга — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${book.title}"></h2>
+
+            <div class="book-view">
+                <div class="book-view-cover">
+                    <img th:if="${book.imageUrl != null and !book.imageUrl.isEmpty()}"
+                         th:src="${book.imageUrl}"
+                         alt="Обложка"
+                         style="display:block; width:300px; height:400px; object-fit:cover;">
+                    <div th:if="${book.imageUrl == null or book.imageUrl.isEmpty()}"
+                         style="display:flex; width:300px; height:400px; align-items:center; justify-content:center; background:#f0e6d2; color:#433b88; font-weight:bold; font-size:1.1em;">
+                        Нет обложки
+                    </div>
+                </div>
+
+                <div class="book-view-info">
+                    <div class="book-view-row">
+                        <span class="book-view-label">Автор:</span>
+                        <a th:if="${book.author != null}"
+                           th:href="@{/authors/{id}(id=${book.author.id})}"
+                           th:text="${book.author.lastName + ' ' + book.author.firstName}"
+                           style="color:#433b88; text-decoration:none;"></a>
+                        <span th:if="${book.author == null}">Не указан</span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Жанр:</span>
+                        <a th:if="${book.genre != null}"
+                           th:href="@{/genres/{id}(id=${book.genre.id})}"
+                           th:text="${book.genre.name}"
+                           style="color:#433b88; text-decoration:none;"></a>
+                        <span th:if="${book.genre == null}">Не указан</span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Издательство:</span>
+                        <span th:text="${book.publisher != null ? book.publisher.name : 'Не указано'}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Год публикации:</span>
+                        <span th:text="${book.publicationYear}"></span>
+                    </div>
+
+                    <div class="book-view-row">
+                        <span class="book-view-label">Страниц:</span>
+                        <span th:text="${book.pageCount}"></span>
+                    </div>
+
+                    <div class="book-view-description" th:if="${book.description != null and !book.description.isEmpty()}">
+                        <h3>Описание</h3>
+                        <p th:text="${book.description}"></p>
+                    </div>
+
+                    <p style="margin-top:20px;">
+                        <a th:href="@{/books}" class="btn-cancel">Назад к списку</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

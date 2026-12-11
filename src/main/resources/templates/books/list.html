@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книги — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2>Список книг</h2>
+
+            <div sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')" style="text-align:center; margin-bottom:20px;">
+                <a th:href="@{/books/new}" class="btn-add">Добавить книгу</a>
+            </div>
+
+            <form th:action="@{/books/searchById}" method="get" class="search-box" style="margin-bottom:10px;">
+                <input type="text" name="id" placeholder="Поиск по ID...">
+                <button type="submit">По ID</button>
+            </form>
+
+            <form th:action="@{/books/searchByField}" method="get" class="search-box" style="margin-bottom:20px;">
+                <select name="field">
+                    <option value="title">Название</option>
+                    <option value="authorId">ID автора</option>
+                    <option value="genreId">ID жанра</option>
+                    <option value="publisherId">ID издательства</option>
+                </select>
+                <input type="text" name="value" placeholder="Значение...">
+                <button type="submit">Поиск</button>
+            </form>
+
+            <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th><th>Обложка</th><th>Название</th><th>Автор</th><th>Жанр</th>
+                    <th>Издательство</th><th>Год</th><th>Страниц</th>
+                    <th sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}"></td>
+                    <td>
+                        <img th:if="${book.imageUrl != null and !book.imageUrl.isEmpty()}"
+                             th:src="${book.imageUrl}"
+                             alt=""
+                             style="display:block; width:40px; height:55px; object-fit:cover; border-radius:4px;">
+                        <div th:if="${book.imageUrl == null or book.imageUrl.isEmpty()}"
+                             style="display:flex; width:40px; height:55px; align-items:center; justify-content:center; background:#f0e6d2; color:#433b88; font-size:0.7em; border-radius:4px;">
+                            —
+                        </div>
+                    </td>
+                    <td>
+                        <a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}"
+                           style="color:#433b88; font-weight:bold; text-decoration:none;"></a>
+                    </td>
+                    <td th:text="${book.author != null ? book.author.lastName : '-'}"></td>
+                    <td th:text="${book.genre != null ? book.genre.name : '-'}"></td>
+                    <td th:text="${book.publisher != null ? book.publisher.name : '-'}"></td>
+                    <td th:text="${book.publicationYear}"></td>
+                    <td th:text="${book.pageCount}"></td>
+                    <td sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn-edit">Ред.</a>
+                        <form th:action="@{/books/delete}" method="post" style="display:inline;">
+                            <input type="hidden" name="id" th:value="${book.id}">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Уд.</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${books == null or #lists.isEmpty(books)}">
+                    <td colspan="9" style="text-align:center;">Нет данных</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
+                <a th:href="@{/books(page=${currentPage - 1}, size=${size})}"
+                   th:if="${currentPage > 0}">Назад</a>
+                <span th:text="'Страница ' + (${currentPage} + 1) + ' из ' + ${totalPages}"></span>
+                <a th:href="@{/books(page=${currentPage + 1}, size=${size})}"
+                   th:if="${currentPage < totalPages - 1}">Вперёд</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

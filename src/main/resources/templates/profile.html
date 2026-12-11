@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2>Мой профиль</h2>
+
+            <div class="entity-form" style="max-width: 600px;">
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" th:value="${user.username}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" th:value="${user.firstName}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Отчество</label>
+                    <input type="text" th:value="${user.middleName}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" th:value="${user.lastName}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="text" th:value="${user.phone}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Статус</label>
+                    <input type="text" th:value="${user.status}" readonly>
+                </div>
+
+                <div class="form-actions">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn-delete">Выйти из профиля</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

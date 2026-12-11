@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступ запрещён — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <div class="access-denied">
+                <h2>Доступ запрещён</h2>
+                <p class="access-denied-text">У вас нет прав на это действие.</p>
+                <p class="access-denied-hint">
+                    Если вы считаете, что это ошибка — обратитесь к администратору библиотеки.
+                </p>
+
+                <div class="access-denied-actions">
+                    <a th:href="@{/}" class="btn-save">На главную</a>
+                    <a th:href="@{/books}" class="btn-cancel">К книгам</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

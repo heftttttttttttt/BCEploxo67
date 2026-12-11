@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+
+    <main>
+        <section id="novinki">
+            <h2>Вход в систему</h2>
+
+            <div th:if="${param.error}" class="error-message">
+                Неверный логин или пароль
+            </div>
+
+            <form th:action="@{/login}" method="post" class="entity-form" style="max-width: 400px;">
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" name="username" placeholder="Введите логин" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" placeholder="Введите пароль" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Войти</button>
+                </div>
+
+                <p style="text-align: center; margin-top: 15px; color: #666;">
+                    <a th:href="@{/}">Вернуться на главную</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

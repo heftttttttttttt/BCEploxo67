@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователь — форма</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2 th:text="${user.id == null ? 'Добавить пользователя' : 'Редактирование пользователя'}"></h2>
+
+            <form th:action="@{/users/save}" th:object="${user}" method="post" class="entity-form">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" th:field="*{username}" placeholder="Например, admin">
+                    <span class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="text" th:field="*{password}" placeholder="Минимум 6 символов">
+                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" th:field="*{firstName}" placeholder="Иван">
+                    <span class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Отчество</label>
+                    <input type="text" th:field="*{middleName}" placeholder="Иванович">
+                </div>
+
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" th:field="*{lastName}" placeholder="Иванов">
+                    <span class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>ID роли (1 - админ, 2 - читатель, 3 - библиотекарь)</label>
+                    <input type="number" th:field="*{idRole}" placeholder="1, 2 или 3">
+                    <span class="field-error" th:if="${#fields.hasErrors('idRole')}" th:errors="*{idRole}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата рождения</label>
+                    <input type="date" th:field="*{birthDate}">
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="text" th:field="*{phone}" placeholder="+7 900 123-45-67">
+                    <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select th:field="*{status}">
+                        <option value="Активен">Активен</option>
+                        <option value="Заблокирован">Заблокирован</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Сохранить</button>
+                    <a th:href="@{/users}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

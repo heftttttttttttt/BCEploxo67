@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты поиска — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="novinki">
+            <h2>Результаты поиска: <span th:text="${query}"></span></h2>
+
+            <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+            <div th:if="${books != null and not #lists.isEmpty(books)}">
+                <h3 style="text-align:center; color:#433b88; margin-top:20px;">Книги</h3>
+                <div class="catalog-grid">
+                    <a th:href="@{/books/{id}(id=${book.id})}" class="book-card"
+                       th:each="book : ${books}" style="text-decoration:none;">
+                        <div class="book-cover">
+                            <img th:if="${book.imageUrl != null and !book.imageUrl.isEmpty()}"
+                                 th:src="${book.imageUrl}"
+                                 alt="Обложка"
+                                 style="display:block; width:100%; height:100%; object-fit:cover;">
+                            <div th:if="${book.imageUrl == null or book.imageUrl.isEmpty()}"
+                                 style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; background:#f0e6d2; color:#433b88; font-weight:bold;">
+                                Нет обложки
+                            </div>
+                        </div>
+                        <h3 th:text="${book.title}">Название</h3>
+                        <p th:text="${book.author != null ? book.author.lastName : '-'}">Автор</p>
+                    </a>
+                </div>
+            </div>
+
+            <div th:if="${authors != null and not #lists.isEmpty(authors)}">
+                <h3 style="text-align:center; color:#433b88; margin-top:30px;">Авторы</h3>
+                <table class="data-table">
+                    <thead>
+                    <tr><th>ID</th><th>Имя</th><th>Отчество</th><th>Фамилия</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="a : ${authors}">
+                        <td th:text="${a.id}"></td>
+                        <td th:text="${a.firstName}"></td>
+                        <td th:text="${a.middleName}"></td>
+                        <td>
+                            <a th:href="@{/authors/{id}(id=${a.id})}" th:text="${a.lastName}"
+                               style="color:#433b88; text-decoration:none;"></a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${genres != null and not #lists.isEmpty(genres)}">
+                <h3 style="text-align:center; color:#433b88; margin-top:30px;">Жанры</h3>
+                <table class="data-table">
+                    <thead>
+                    <tr><th>ID</th><th>Название</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="g : ${genres}">
+                        <td th:text="${g.id}"></td>
+                        <td>
+                            <a th:href="@{/genres/{id}(id=${g.id})}" th:text="${g.name}"
+                               style="color:#433b88; text-decoration:none;"></a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${publishers != null and not #lists.isEmpty(publishers)}">
+                <h3 style="text-align:center; color:#433b88; margin-top:30px;">Издательства</h3>
+                <table class="data-table">
+                    <thead>
+                    <tr><th>ID</th><th>Название</th><th>Телефон</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${publishers}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.name}"></td>
+                        <td th:text="${p.phone}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="text-align:center; margin-top:30px;">
+                <a th:href="@{/}">Вернуться на главную</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>

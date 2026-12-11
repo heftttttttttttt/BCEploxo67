@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — Библиотека Ригель</title>
+    <link rel="stylesheet" th:href="@{/css/stylemain.css}">
+</head>
+<body>
+<div class="container">
+    <header><h3>Библиотека Ригель</h3></header>
+    <nav th:replace="~{fragments/nav :: nav}"></nav>
+
+    <main>
+        <section id="catalog-hub">
+            <h2>Админ-панель</h2>
+            <p>Управление библиотекой</p>
+
+            <div class="catalog-grid">
+                <a th:href="@{/users}" class="catalog-card">
+                    <h3>Пользователи</h3>
+                    <p>Управление читателями</p>
+                </a>
+                <a th:href="@{/books}" class="catalog-card">
+                    <h3>Книги</h3>
+                    <p>Редактирование каталога</p>
+                </a>
+                <a th:href="@{/authors}" class="catalog-card">
+                    <h3>Авторы</h3>
+                    <p>Писатели</p>
+                </a>
+                <a th:href="@{/genres}" class="catalog-card">
+                    <h3>Жанры</h3>
+                    <p>Литературные жанры</p>
+                </a>
+                <a th:href="@{/publishers}" class="catalog-card">
+                    <h3>Издательства</h3>
+                    <p>Издающие организации</p>
+                </a>
+                <a th:href="@{/copies}" class="catalog-card">
+                    <h3>Копии</h3>
+                    <p>Физические экземпляры</p>
+                </a>
+                <a th:href="@{/loans}" class="catalog-card">
+                    <h3>Выдачи</h3>
+                    <p>История выдач</p>
+                </a>
+                <a th:href="@{/reservations}" class="catalog-card">
+                    <h3>Брони</h3>
+                    <p>Забронированные книги</p>
+                </a>
+                <a th:href="@{/fines}" class="catalog-card">
+                    <h3>Штрафы</h3>
+                    <p>Начисленные штрафы</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Библиотека Ригель. Красная площадь.</p>
+        <p>Часы работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00</p>
+    </footer>
+</div>
+</body>
+</html>
